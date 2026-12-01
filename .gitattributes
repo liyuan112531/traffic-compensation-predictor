@@ -1,0 +1,30 @@
+# 换行符与二进制文件处理
+# 归一化换行符，避免 Windows 提交与 Linux 检出的 CRLF/LF 噪音
+
+* text=auto
+
+# Windows 批处理必须保持 CRLF，否则 cmd 可能解析异常
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Python 与文档统一为 LF
+*.py text eol=lf
+*.md text eol=lf
+*.toml text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.cff text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+
+# 模型权重与序列化对象按二进制处理，禁止任何换行转换
+*.pt binary
+*.pkl binary
+*.pth binary
+
+# 明确不参与语言统计的目录
+docs/** linguist-documentation
+audit/** linguist-documentation

@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "交通事故赔偿智能预测系统（Traffic Compensation Predictor）"
+abstract: >-
+  面向案件繁简分流的法理同构混合专家系统。将法释〔2022〕14号规定的法定
+  赔偿计算公式与一个在判决书上训练的残差注意力 MLP 结合，对 16 项交通事故
+  损害赔偿项目逐项给出核定金额、支持率、浮动区间与法条依据，并输出交强险
+  分摊测算与繁简分流建议。仓库不含判决书数据，支持方法学复现。
+type: software
+authors:
+  - family-names: Gu
+    given-names: Liyuan
+    alias: 顾礼源
+    affiliation: "首都经济贸易大学（Capital University of Economics and Business）"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-01"
+keywords:
+  - legal informatics
+  - traffic accident compensation
+  - hybrid expert system
+  - statutory formula
+  - residual attention MLP
+  - case triage

@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "traffic-compensation-predictor"
+version = "1.0.0"
+description = "Hybrid expert system for traffic-accident damage compensation prediction: statutory rule engine + ResAtt-MLP predictor, served as a Django workbench."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "Liyuan Gu" },
+]
+keywords = [
+    "legal-informatics",
+    "compensation-prediction",
+    "hybrid-expert-system",
+    "statutory-formula",
+    "residual-attention-mlp",
+    "django",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Web Environment",
+    "Framework :: Django",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "Django>=4.2,<6.0",
+    "torch>=2.2",
+    "numpy>=1.24",
+    "scikit-learn>=1.3",
+    "joblib>=1.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.urls]
+# 仓库地址、文档站点与 issue 跟踪地址在仓库创建后补入。
+# 参见 CHANGELOG.md 的 Open items 一节。
+
+[tool.setuptools]
+packages = ["chat1", "inference", "smartestworld"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

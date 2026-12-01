@@ -1,0 +1,512 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>基于 ResAtt-MLP 与法条规则的交通事故赔偿智能预测系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/compensation.css' %}">
+</head>
+<body>
+
+<!-- ==================== 顶部导航 ==================== -->
+<nav class="gov-nav">
+    <div class="gov-nav-inner">
+        <div class="gov-brand">
+            <div class="gov-emblem">⚖</div>
+            <div>
+                <h1 class="gov-title">基于 ResAtt-MLP 与法条规则的交通事故赔偿智能预测系统</h1>
+                <p class="gov-subtitle">面向“智慧法院”案件繁简分流的法理同构混合专家系统</p>
+            </div>
+        </div>
+        <div class="gov-actions">
+            <button class="btn-gov-ghost" data-bs-toggle="modal" data-bs-target="#benchmarkModal">
+                ⚙ 法定赔偿基准参数
+            </button>
+            <div class="dropdown">
+                <button class="btn-gov-primary dropdown-toggle" data-bs-toggle="dropdown">
+                    ▸ 典型案例演示
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end demo-menu">
+                    <li><button class="dropdown-item" data-demo="rigid">
+                        <strong>高支持率刚性案</strong>
+                        <small>证据完备 · 法定公式主导</small>
+                    </button></li>
+                    <li><button class="dropdown-item" data-demo="weak">
+                        <strong>低支持率证据缺失案</strong>
+                        <small>无票据 · 未发生后续治疗费</small>
+                    </button></li>
+                    <li><button class="dropdown-item" data-demo="complex">
+                        <strong>复杂伤残裁量案</strong>
+                        <small>高龄 · 多级伤残 · 部分证据</small>
+                    </button></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="page-wrap">
+    <div class="row g-4">
+
+        <!-- ==================== 左侧：输入工作台 ==================== -->
+        <div class="col-xl-7">
+
+            <!-- ---------- 卡片 1：案件基本要素 ---------- -->
+            <section class="work-card">
+                <header class="work-card-head">
+                    <span class="step-badge">01</span>
+                    <div>
+                        <h2>案件基本要素与法定参数</h2>
+                        <p>决定法定公式基数与责任分摊的输入</p>
+                    </div>
+                </header>
+                <div class="work-card-body">
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label-gov">事故类型</label>
+                            <select id="accident-type" class="form-select form-select-gov">
+                                <option value="unknown" selected>请选择</option>
+                                <option value="motor_vs_motor">机动车 vs 机动车</option>
+                                <option value="motor_vs_nonmotor">机动车 vs 非机动车</option>
+                                <option value="motor_vs_pedestrian">机动车 vs 行人</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label-gov">原告责任比例</label>
+                            <div class="liability-wrap">
+                                <input type="range" id="liability-range" min="0" max="100"
+                                       step="5" value="30" class="form-range">
+                                <span id="liability-label" class="liability-label">30%</span>
+                            </div>
+                            <div class="quick-liability">
+                                <button type="button" data-ratio="100">全责</button>
+                                <button type="button" data-ratio="70">主责</button>
+                                <button type="button" data-ratio="50">同责</button>
+                                <button type="button" data-ratio="30">次责</button>
+                                <button type="button" data-ratio="0">无责</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-1">
+                        <div class="col-12">
+                            <label class="form-label-gov">保险覆盖情况</label>
+                            <div class="insurance-row">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="has-compulsory" checked>
+                                    <label class="form-check-label" for="has-compulsory">交强险</label>
+                                </div>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="has-commercial">
+                                    <label class="form-check-label" for="has-commercial">商业三者险</label>
+                                </div>
+                                <div class="form-check form-switch missing-switch">
+                                    <input class="form-check-input" type="checkbox" id="legal-missing">
+                                    <label class="form-check-label" for="legal-missing">
+                                        法律信息整体缺失
+                                        <span class="hint-icon" title="判决书未记载责任比例/伤残等级/保险信息时勾选，模型将按缺失模式（保险四列 one-hot 全零）预测">?</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <p class="field-note" id="insurance-note"></p>
+                        </div>
+                    </div>
+
+                    <hr class="gov-divider">
+
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label-gov">受害人年龄</label>
+                            <input type="number" id="victim-age" class="form-control form-control-gov"
+                                   value="40" min="0" max="120">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label-gov">实际住院天数</label>
+                            <input type="number" id="hospital-days" class="form-control form-control-gov"
+                                   value="0" min="0">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label-gov">伤残等级</label>
+                            <select id="injury-grade" class="form-select form-select-gov">
+                                <option value="0" selected>无伤残</option>
+                                <option value="1">一级（系数100%）</option>
+                                <option value="2">二级（90%）</option>
+                                <option value="3">三级（80%）</option>
+                                <option value="4">四级（70%）</option>
+                                <option value="5">五级（60%）</option>
+                                <option value="6">六级（50%）</option>
+                                <option value="7">七级（40%）</option>
+                                <option value="8">八级（30%）</option>
+                                <option value="9">九级（20%）</option>
+                                <option value="10">十级（10%）</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label-gov">死亡案件</label>
+                            <div class="form-check form-switch mt-2">
+                                <input class="form-check-input" type="checkbox" id="is-death">
+                                <label class="form-check-label" for="is-death">是（人身死亡）</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-1 dependents-block">
+                        <div class="col-12">
+                            <label class="form-label-gov">
+                                被扶养人情况
+                                <span class="badge-law">计入残疾/死亡赔偿金</span>
+                            </label>
+                            <div class="dependents-row">
+                                <div class="input-inline">
+                                    <span>扶养人数</span>
+                                    <input type="number" id="dep-count" class="form-control form-control-gov"
+                                           value="0" min="0" max="10">
+                                </div>
+                                <div class="input-inline">
+                                    <span>扶养年限</span>
+                                    <input type="number" id="dep-years" class="form-control form-control-gov"
+                                           value="0" min="0" max="20">
+                                    <span class="unit">年</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ---------- 卡片 2：刚性与证据核验项 ---------- -->
+            <section class="work-card">
+                <header class="work-card-head">
+                    <span class="step-badge step-2">02</span>
+                    <div>
+                        <h2>法定公式项与强证据核验项</h2>
+                        <p>刚性项由法条公式直接核定，证据项由判断题门控</p>
+                    </div>
+                    <button type="button" class="btn-calc" id="btn-auto-statutory">
+                        ⌁ 按法条公式自动测算主张额
+                    </button>
+                </header>
+                <div class="work-card-body">
+
+                    <h3 class="sub-group-title">
+                        <span class="dot dot-statutory"></span>法定公式刚性项
+                    </h3>
+                    {% for key, name, cat in statutory_items %}
+                    <div class="item-row" data-key="{{ key }}">
+                        <div class="item-row-main">
+                            <span class="item-name">{{ name }}</span>
+                            <input type="number" class="claim-input" id="item-{{ key }}"
+                                   data-key="{{ key }}" placeholder="0" min="0" step="0.01">
+                            <span class="unit">元</span>
+                        </div>
+                        <div class="item-row-meta" id="stat-note-{{ key }}"></div>
+                    </div>
+                    {% endfor %}
+
+                    <h3 class="sub-group-title mt-4">
+                        <span class="dot dot-evidence"></span>强证据核验项
+                        <small>输入主张金额后将展开证据链问询</small>
+                    </h3>
+
+                    {% for key, name, cat in evidence_items %}
+                    <div class="item-row evidence-row" data-key="{{ key }}">
+                        <div class="item-row-main">
+                            <span class="item-name">{{ name }}</span>
+                            <input type="number" class="claim-input" id="item-{{ key }}"
+                                   data-key="{{ key }}" placeholder="0" min="0" step="0.01">
+                            <span class="unit">元</span>
+                        </div>
+
+                        <!-- 证据问询区（金额>0 时展开） -->
+                        <div class="evidence-panel" id="ev-{{ key }}">
+
+                            {% if key == 'medical' %}
+                            <div class="ev-q">
+                                <span class="ev-q-label">问询 1：是否持有正规医疗机构出具的医药费、住院费正式收据及诊断证明？</span>
+                                <div class="ev-options">
+                                    <label><input type="radio" name="ev-medical-q1" value="yes" checked> 是</label>
+                                    <label><input type="radio" name="ev-medical-q1" value="no"> 否</label>
+                                </div>
+                            </div>
+                            <div class="ev-q">
+                                <span class="ev-q-label">问询 2：票据中是否包含无医嘱外购药或非必要保健品？</span>
+                                <div class="ev-options">
+                                    <label><input type="radio" name="ev-medical-q2" value="no" checked> 否，全部院内合规</label>
+                                    <label><input type="radio" name="ev-medical-q2" value="yes"> 是</label>
+                                    <span class="violation-input" id="violation-wrap" style="display:none">
+                                        占比 <input type="number" id="violation-ratio" value="10" min="0" max="100" step="1"> %
+                                    </span>
+                                </div>
+                            </div>
+
+                            {% elif key == 'followup_treatment' %}
+                            <div class="ev-q">
+                                <span class="ev-q-label">该笔后续治疗费是否在一审辩论终结前已实际发生，或有司法鉴定意见明确载明“必然发生”且金额确定？</span>
+                                <div class="ev-options">
+                                    <label><input type="radio" name="ev-followup" value="yes" checked> 是</label>
+                                    <label><input type="radio" name="ev-followup" value="no"> 否</label>
+                                </div>
+                            </div>
+                            <div class="law-bubble">
+                                法释〔2022〕14号第6条：可待实际发生后另行起诉；经鉴定确定必然发生的，可一并赔偿。
+                            </div>
+
+                            {% elif key == 'appraisal' %}
+                            <div class="ev-q">
+                                <span class="ev-q-label">是否持有合法司法鉴定机构开具的正式发票，且鉴定结论被采信？</span>
+                                <div class="ev-options">
+                                    <label><input type="radio" name="ev-appraisal" value="yes" checked> 是</label>
+                                    <label><input type="radio" name="ev-appraisal" value="no"> 否</label>
+                                </div>
+                            </div>
+
+                            {% elif key == 'property_loss' %}
+                            <div class="ev-q">
+                                <span class="ev-q-label">是否有交警队财产损失认定单、保险公司定损单或正规维修发票？</span>
+                                <div class="ev-options stacked">
+                                    <label><input type="radio" name="ev-property" value="full" checked> 有完整定损单与发票</label>
+                                    <label><input type="radio" name="ev-property" value="partial"> 仅有部分凭证或口头估价</label>
+                                    <label><input type="radio" name="ev-property" value="none"> 无任何凭证</label>
+                                </div>
+                            </div>
+                            {% endif %}
+
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                </div>
+            </section>
+
+            <!-- ---------- 卡片 3：弹性裁量项 ---------- -->
+            <section class="work-card">
+                <header class="work-card-head">
+                    <span class="step-badge step-3">03</span>
+                    <div>
+                        <h2>弹性与主观裁量诉求项</h2>
+                        <p>由 ResAtt-MLP 模型结合证据完整度弹性估算</p>
+                    </div>
+                    <span class="engine-chip">ResAtt-MLP 驱动</span>
+                </header>
+                <div class="work-card-body">
+
+                    {% for key, name, cat in elastic_items %}
+                    <div class="item-row elastic-row" data-key="{{ key }}">
+                        <div class="item-row-main">
+                            <span class="item-name">{{ name }}</span>
+                            <input type="number" class="claim-input" id="item-{{ key }}"
+                                   data-key="{{ key }}" placeholder="0" min="0" step="0.01">
+                            <span class="unit">元</span>
+                        </div>
+                        <div class="evidence-strength">
+                            <span class="es-label">证据</span>
+                            <select class="es-select" id="es-{{ key }}" data-key="{{ key }}">
+                                <option value="full" selected>完整</option>
+                                <option value="partial">部分</option>
+                                <option value="none">无</option>
+                            </select>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                    <div class="total-bar">
+                        <span>原告主张总额</span>
+                        <strong id="total-claim-display">0.00 元</strong>
+                    </div>
+
+                </div>
+            </section>
+
+            <button class="btn-predict" id="btn-predict">
+                <span class="btn-predict-icon">◈</span>
+                开始智能研判
+            </button>
+
+        </div>
+
+        <!-- ==================== 右侧：智能研判看板 ==================== -->
+        <div class="col-xl-5">
+            <div class="dashboard-sticky" id="dashboard">
+
+                <div class="dash-placeholder" id="dash-placeholder">
+                    <div class="placeholder-icon">◫</div>
+                    <h3>等待研判</h3>
+                    <p>填写左侧案件要素后点击「开始智能研判」，<br>系统将同时运行法定规则引擎与 ResAtt-MLP 模型。</p>
+                    <div class="placeholder-flow">
+                        <span>法定公式</span><i>→</i><span>证据网关</span><i>→</i><span>模型预测</span>
+                    </div>
+                </div>
+
+                <div class="dash-content" id="dash-content" style="display:none;">
+
+                    <!-- 核心指标卡 -->
+                    <div class="metric-grid">
+                        <div class="metric-card">
+                            <span class="metric-label">原告主张总额</span>
+                            <span class="metric-value" id="m-claim">--</span>
+                            <span class="metric-unit">元</span>
+                        </div>
+                        <div class="metric-card metric-primary">
+                            <span class="metric-label">混合引擎预测判决总额</span>
+                            <span class="metric-value" id="m-award">--</span>
+                            <span class="metric-unit">元</span>
+                            <span class="metric-sub">综合支持率 <b id="m-rate">--</b></span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">纯 ResAtt-MLP 基准支持率</span>
+                            <span class="metric-value small" id="m-model">--</span>
+                            <span class="metric-sub">预测区间 <b id="m-band">--</b></span>
+                        </div>
+                        <div class="metric-card metric-route">
+                            <span class="metric-label">繁简分流建议</span>
+                            <span class="route-tag" id="m-route">--</span>
+                            <span class="metric-sub" id="m-route-reason"></span>
+                        </div>
+                    </div>
+
+                    <!-- 对比图表 -->
+                    <div class="chart-card">
+                        <div class="chart-head">
+                            <h3>16 项赔偿金 · 原告主张 vs 预测判决</h3>
+                            <div class="chart-legend">
+                                <span><i class="lg-statutory"></i>法定公式</span>
+                                <span><i class="lg-evidence"></i>证据核验</span>
+                                <span><i class="lg-elastic"></i>AI弹性</span>
+                            </div>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="claimChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- 交强险分摊 -->
+                    <div class="insurance-card" id="insurance-card">
+                        <h3>交强险分摊与实际获赔测算</h3>
+                        <div id="insurance-body"></div>
+                    </div>
+
+                    <!-- 逐项明细表 -->
+                    <div class="detail-card">
+                        <h3>16 项逐项明细与法理诊断</h3>
+                        <div class="table-scroll">
+                            <table class="detail-table">
+                                <thead>
+                                    <tr>
+                                        <th>赔偿项目</th>
+                                        <th>属性分类</th>
+                                        <th>原告主张</th>
+                                        <th>支持率</th>
+                                        <th>预测判决额</th>
+                                        <th>核定依据说明</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="detail-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <p class="metrics-note" id="metrics-note"></p>
+
+                </div>
+
+                <div class="loading-overlay" id="loading" style="display:none;">
+                    <div class="spinner-gov"></div>
+                    <p>双引擎研判中…</p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ==================== 法定基准参数模态框 ==================== -->
+<div class="modal fade" id="benchmarkModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content modal-gov">
+            <div class="modal-header">
+                <h5 class="modal-title">北京市法定赔偿基准参数</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-note">
+                    以下基准常数默认取北京市统计局公布口径，可按受诉法院所在地调整。
+                    修改后点击「应用」生效。
+                </p>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label-gov">城镇居民人均可支配收入（元/年）</label>
+                        <input type="number" class="form-control form-control-gov bench-input"
+                               data-bench="urban_disposable_income" value="{{ benchmarks.urban_disposable_income }}">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label-gov">城镇居民人均消费支出（元/年）</label>
+                        <input type="number" class="form-control form-control-gov bench-input"
+                               data-bench="urban_consumption" value="{{ benchmarks.urban_consumption }}">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label-gov">职工月平均工资（元/月）</label>
+                        <input type="number" class="form-control form-control-gov bench-input"
+                               data-bench="monthly_wage" value="{{ benchmarks.monthly_wage }}">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label-gov">住院伙食补助费（元/天）</label>
+                        <input type="number" class="form-control form-control-gov bench-input"
+                               data-bench="meal_subsidy_per_day" value="{{ benchmarks.meal_subsidy_per_day }}">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label-gov">交强险医疗费用限额（元）</label>
+                        <input type="number" class="form-control form-control-gov bench-input"
+                               data-bench="compulsory_medical_limit" value="{{ benchmarks.compulsory_medical_limit }}">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label-gov">交强险死亡伤残限额（元）</label>
+                        <input type="number" class="form-control form-control-gov bench-input"
+                               data-bench="compulsory_death_limit" value="{{ benchmarks.compulsory_death_limit }}">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label-gov">交强险财产损失限额（元）</label>
+                        <input type="number" class="form-control form-control-gov bench-input"
+                               data-bench="compulsory_property_limit" value="{{ benchmarks.compulsory_property_limit }}">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label-gov">丧葬费月数</label>
+                        <input type="number" class="form-control form-control-gov bench-input"
+                               data-bench="funeral_months" value="{{ benchmarks.funeral_months }}">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-gov-ghost" id="btn-reset-bench">恢复默认</button>
+                <button type="button" class="btn-gov-primary" data-bs-dismiss="modal" id="btn-apply-bench">应用</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="gov-footer">
+    <span>本站已申请国家专利保护 · 京ICP备2025130165号</span>
+    <span>网站制作：枫佳逸科技有限公司</span>
+</footer>
+
+<script>
+    const API = {
+        predict: "{% url 'predict' %}",
+        statutory: "{% url 'statutory_benchmark' %}",
+        demo: "{% url 'demo_case' %}",
+    };
+    const ITEMS = [
+        {% for key, name, cat in claim_items_display %}
+        {key:"{{ key }}", name:"{{ name }}", cat:"{{ cat }}"}{% if not forloop.last %},{% endif %}
+        {% endfor %}
+    ];
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="{% static 'js/compensation.js' %}"></script>
+</body>
+</html>

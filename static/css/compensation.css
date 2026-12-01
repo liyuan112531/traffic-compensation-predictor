@@ -1,0 +1,668 @@
+/* ============================================================
+   交通事故赔偿智能预测系统 —— 政务蓝专业风格
+   ============================================================ */
+
+:root {
+    --gov-navy:      #0f2138;
+    --gov-blue:      #14417a;
+    --gov-blue-2:    #1d5fa8;
+    --gov-accent:    #2f7fd4;
+    --gov-cyan:      #3aa6c9;
+    --gov-bg:        #eef2f7;
+    --gov-card:      #ffffff;
+    --gov-border:    #dbe3ed;
+    --gov-text:      #1c2b3a;
+    --gov-muted:     #6b7f94;
+    --cat-statutory: #1d5fa8;
+    --cat-evidence:  #c8791b;
+    --cat-elastic:   #6b47b8;
+    --ok-green:      #1a7f5a;
+    --warn-amber:    #b8791a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei",
+                 "PingFang SC", "Hiragino Sans GB", sans-serif;
+    background: var(--gov-bg);
+    color: var(--gov-text);
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==================== 顶部导航 ==================== */
+.gov-nav {
+    background: linear-gradient(120deg, var(--gov-navy) 0%, var(--gov-blue) 55%, #1a5292 100%);
+    box-shadow: 0 2px 16px rgba(9, 26, 46, .28);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.gov-nav-inner {
+    max-width: 1680px;
+    margin: 0 auto;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.gov-brand { display: flex; align-items: center; gap: 16px; }
+
+.gov-emblem {
+    width: 46px; height: 46px;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #2f7fd4, #1a5292);
+    border: 1px solid rgba(255,255,255,.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.3);
+    flex-shrink: 0;
+}
+
+.gov-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 650;
+    color: #fff;
+    letter-spacing: .2px;
+    line-height: 1.35;
+}
+
+.gov-subtitle {
+    margin: 2px 0 0;
+    font-size: 11.5px;
+    color: rgba(210, 228, 248, .82);
+    letter-spacing: .4px;
+}
+
+.gov-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+.btn-gov-ghost,
+.btn-gov-primary {
+    border-radius: 7px;
+    padding: 8px 15px;
+    font-size: 13px;
+    font-weight: 550;
+    cursor: pointer;
+    transition: all .18s ease;
+    white-space: nowrap;
+}
+
+.btn-gov-ghost {
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.28);
+    color: #eaf3ff;
+}
+.btn-gov-ghost:hover { background: rgba(255,255,255,.2); }
+
+.btn-gov-primary {
+    background: linear-gradient(135deg, #2f7fd4, #1d5fa8);
+    border: 1px solid rgba(255,255,255,.22);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,.2);
+}
+.btn-gov-primary:hover { filter: brightness(1.12); }
+
+.demo-menu { min-width: 280px; padding: 6px; border-radius: 10px; border: 1px solid var(--gov-border); box-shadow: 0 8px 28px rgba(15,33,56,.2); }
+.demo-menu .dropdown-item { border-radius: 7px; padding: 9px 12px; white-space: normal; }
+.demo-menu .dropdown-item strong { display: block; font-size: 13px; color: var(--gov-text); }
+.demo-menu .dropdown-item small { display: block; font-size: 11.5px; color: var(--gov-muted); margin-top: 1px; }
+.demo-menu .dropdown-item:hover { background: #eef4fb; }
+
+/* ==================== 页面容器 ==================== */
+.page-wrap {
+    max-width: 1680px;
+    margin: 0 auto;
+    padding: 24px 28px 40px;
+}
+
+/* ==================== 工作卡片 ==================== */
+.work-card {
+    background: var(--gov-card);
+    border-radius: 12px;
+    border: 1px solid var(--gov-border);
+    box-shadow: 0 1px 3px rgba(15,33,56,.06), 0 8px 24px -12px rgba(15,33,56,.12);
+    margin-bottom: 18px;
+    overflow: hidden;
+}
+
+.work-card-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 22px;
+    background: linear-gradient(180deg, #f8fafd, #f1f5fa);
+    border-bottom: 1px solid var(--gov-border);
+}
+
+.work-card-head h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 650;
+    color: var(--gov-navy);
+}
+
+.work-card-head p {
+    margin: 1px 0 0;
+    font-size: 11.5px;
+    color: var(--gov-muted);
+}
+
+.step-badge {
+    width: 34px; height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(145deg, #2f7fd4, #14417a);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    letter-spacing: .5px;
+}
+.step-badge.step-2 { background: linear-gradient(145deg, #d99427, #a8660f); }
+.step-badge.step-3 { background: linear-gradient(145deg, #8a63d2, #5c3a9e); }
+
+.btn-calc {
+    margin-left: auto;
+    background: #fff;
+    border: 1px solid var(--cat-statutory);
+    color: var(--cat-statutory);
+    border-radius: 7px;
+    padding: 7px 13px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .18s;
+    white-space: nowrap;
+}
+.btn-calc:hover { background: var(--cat-statutory); color: #fff; }
+
+.engine-chip {
+    margin-left: auto;
+    background: #f0eafc;
+    color: var(--cat-elastic);
+    border: 1px solid #ddd0f5;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+.work-card-body { padding: 20px 22px; }
+
+/* ==================== 表单元素 ==================== */
+.form-label-gov {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #3c5068;
+    margin-bottom: 6px;
+}
+
+.form-control-gov,
+.form-select-gov {
+    border: 1px solid var(--gov-border);
+    border-radius: 7px;
+    font-size: 13.5px;
+    padding: 8px 11px;
+    color: var(--gov-text);
+    transition: border-color .16s, box-shadow .16s;
+    background-color: #fff;
+}
+.form-control-gov:focus,
+.form-select-gov:focus {
+    border-color: var(--gov-accent);
+    box-shadow: 0 0 0 3px rgba(47,127,212,.13);
+    outline: none;
+}
+
+.form-select-gov { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%236b7f94' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e"); }
+
+.gov-divider { border: 0; border-top: 1px dashed var(--gov-border); margin: 20px 0; }
+
+/* 责任比例 */
+.liability-wrap { display: flex; align-items: center; gap: 12px; }
+.liability-label {
+    font-size: 15px; font-weight: 700; color: var(--gov-blue);
+    min-width: 52px; text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+.form-range { flex: 1; accent-color: var(--gov-accent); }
+
+.quick-liability { display: flex; gap: 5px; margin-top: 7px; }
+.quick-liability button {
+    flex: 1;
+    border: 1px solid var(--gov-border);
+    background: #f8fafd;
+    color: var(--gov-muted);
+    font-size: 11.5px;
+    padding: 4px 0;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all .15s;
+}
+.quick-liability button:hover { border-color: var(--gov-accent); color: var(--gov-accent); }
+.quick-liability button.active {
+    background: var(--gov-blue); border-color: var(--gov-blue); color: #fff; font-weight: 600;
+}
+
+/* 保险区 */
+.insurance-row { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
+.form-check-input { cursor: pointer; }
+.form-check-input:checked { background-color: var(--gov-accent); border-color: var(--gov-accent); }
+.form-check-label { font-size: 13px; cursor: pointer; }
+
+.missing-switch { padding-left: 0; }
+.missing-switch .form-check-input:checked { background-color: #c0392b; border-color: #c0392b; }
+
+.hint-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 15px; height: 15px; border-radius: 50%;
+    background: #cfe0f3; color: #2a5d92;
+    font-size: 10px; font-weight: 700; cursor: help;
+    margin-left: 3px;
+}
+
+.field-note { font-size: 11.5px; color: var(--gov-muted); margin: 8px 0 0; }
+
+/* 被扶养人 */
+.badge-law {
+    background: #eaf2fb; color: #2a5d92;
+    font-size: 10.5px; font-weight: 600;
+    padding: 2px 8px; border-radius: 10px; margin-left: 6px;
+}
+.dependents-row { display: flex; gap: 20px; }
+.input-inline { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--gov-muted); }
+.input-inline input { width: 80px; }
+.unit { font-size: 12px; color: var(--gov-muted); }
+
+/* ==================== 赔偿项目行 ==================== */
+.sub-group-title {
+    font-size: 13px;
+    font-weight: 650;
+    color: #3c5068;
+    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.sub-group-title small { font-weight: 400; color: var(--gov-muted); font-size: 11.5px; }
+
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.dot-statutory { background: var(--cat-statutory); }
+.dot-evidence  { background: var(--cat-evidence); }
+
+.item-row {
+    border: 1px solid var(--gov-border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: #fcfdff;
+    transition: border-color .16s, background .16s;
+}
+.item-row:focus-within { border-color: #b9d3ef; background: #fff; }
+
+.item-row-main { display: flex; align-items: center; gap: 10px; }
+
+.item-name { flex: 1; font-size: 13px; color: #33475e; }
+
+.claim-input {
+    width: 132px;
+    border: 1px solid var(--gov-border);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 13px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    transition: border-color .16s, box-shadow .16s;
+}
+.claim-input:focus {
+    outline: none; border-color: var(--gov-accent);
+    box-shadow: 0 0 0 3px rgba(47,127,212,.12);
+}
+
+.item-row-meta { font-size: 11.5px; color: var(--gov-muted); margin-top: 4px; padding-left: 2px; }
+.item-row-meta .formula { color: #2a5d92; font-weight: 600; }
+
+/* 证据强度选择 */
+.evidence-strength { display: flex; align-items: center; gap: 6px; margin-left: 8px; }
+.es-label { font-size: 11px; color: var(--gov-muted); }
+.es-select {
+    border: 1px solid var(--gov-border);
+    border-radius: 5px;
+    font-size: 11.5px;
+    padding: 4px 6px;
+    background: #fff;
+    color: var(--gov-text);
+    cursor: pointer;
+}
+.es-select:focus { outline: none; border-color: var(--gov-accent); }
+
+/* ==================== 证据问询面板 ==================== */
+.evidence-panel {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height .34s ease, opacity .28s ease, margin .3s ease;
+    margin-top: 0;
+}
+.evidence-panel.open {
+    max-height: 400px;
+    opacity: 1;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed #e3e9f1;
+}
+
+.ev-q { margin-bottom: 10px; }
+.ev-q:last-child { margin-bottom: 0; }
+
+.ev-q-label {
+    display: block;
+    font-size: 12.5px;
+    color: #3c5068;
+    font-weight: 550;
+    margin-bottom: 6px;
+    line-height: 1.5;
+}
+
+.ev-options { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+.ev-options.stacked { flex-direction: column; gap: 6px; align-items: flex-start; }
+.ev-options label {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; cursor: pointer; color: #4a5f78;
+}
+.ev-options input[type="radio"] { accent-color: var(--gov-accent); cursor: pointer; }
+
+.violation-input { font-size: 12px; color: var(--gov-muted); display: inline-flex; align-items: center; gap: 5px; }
+.violation-input input { width: 58px; border: 1px solid var(--gov-border); border-radius: 5px; padding: 3px 6px; font-size: 12px; text-align: right; }
+
+.law-bubble {
+    background: #f4f8fd;
+    border-left: 3px solid var(--gov-accent);
+    border-radius: 0 6px 6px 0;
+    padding: 8px 12px;
+    font-size: 11.5px;
+    color: #3f5a78;
+    line-height: 1.6;
+}
+
+/* ==================== 总额条 ==================== */
+.total-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding: 13px 18px;
+    background: linear-gradient(100deg, #f0f5fb, #e7f0fa);
+    border: 1px solid #cfe0f3;
+    border-radius: 9px;
+    font-size: 13px;
+    color: #3c5068;
+}
+.total-bar strong {
+    font-size: 21px;
+    font-weight: 750;
+    color: var(--gov-blue);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ==================== 研判按钮 ==================== */
+.btn-predict {
+    width: 100%;
+    border: 0;
+    border-radius: 11px;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    color: #fff;
+    cursor: pointer;
+    background: linear-gradient(120deg, #1d5fa8, #2f7fd4 55%, #3a97d8);
+    box-shadow: 0 6px 20px -6px rgba(29,95,168,.55);
+    transition: transform .12s, box-shadow .2s, filter .2s;
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+}
+.btn-predict:hover { transform: translateY(-1px); filter: brightness(1.07); box-shadow: 0 10px 26px -6px rgba(29,95,168,.6); }
+.btn-predict:active { transform: translateY(0); }
+.btn-predict:disabled { background: #a9b8c9; box-shadow: none; cursor: not-allowed; transform: none; }
+.btn-predict-icon { font-size: 18px; }
+
+/* ==================== 看板 ==================== */
+.dashboard-sticky { position: sticky; top: 88px; }
+
+.dash-placeholder {
+    background: #fff;
+    border: 1px dashed #c9d7e6;
+    border-radius: 12px;
+    padding: 56px 28px;
+    text-align: center;
+    color: var(--gov-muted);
+}
+.placeholder-icon { font-size: 42px; color: #c3d4e6; line-height: 1; }
+.dash-placeholder h3 { font-size: 15px; font-weight: 650; color: #4a6580; margin: 14px 0 6px; }
+.dash-placeholder p { font-size: 12.5px; line-height: 1.8; margin: 0; }
+.placeholder-flow {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin-top: 22px; font-size: 11.5px; color: #7d93a9;
+}
+.placeholder-flow span {
+    background: #f2f6fb; border: 1px solid #dbe6f2; border-radius: 6px;
+    padding: 4px 11px;
+}
+.placeholder-flow i { color: #b0c3d6; font-style: normal; }
+
+/* 指标卡 */
+.metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+
+.metric-card {
+    background: #fff;
+    border: 1px solid var(--gov-border);
+    border-radius: 10px;
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    box-shadow: 0 1px 3px rgba(15,33,56,.05);
+}
+
+.metric-label { font-size: 11px; color: var(--gov-muted); font-weight: 600; letter-spacing: .2px; }
+
+.metric-value {
+    font-size: 21px;
+    font-weight: 750;
+    color: var(--gov-navy);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+}
+.metric-value.small { font-size: 19px; }
+.metric-unit { font-size: 10.5px; color: var(--gov-muted); margin-top: -2px; }
+.metric-sub { font-size: 11px; color: var(--gov-muted); margin-top: 3px; }
+.metric-sub b { color: var(--gov-blue); }
+
+.metric-primary {
+    background: linear-gradient(140deg, #14417a, #1d5fa8 60%, #2f7fd4);
+    border-color: #1d5fa8;
+    color: #fff;
+}
+.metric-primary .metric-label { color: rgba(220,236,253,.85); }
+.metric-primary .metric-value { color: #fff; }
+.metric-primary .metric-unit { color: rgba(220,236,253,.7); }
+.metric-primary .metric-sub { color: rgba(220,236,253,.85); }
+.metric-primary .metric-sub b { color: #9fd4ff; }
+
+/* 分流标签 */
+.route-tag {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.45;
+    margin-top: 2px;
+    color: var(--ok-green);
+}
+.metric-route.fine .route-tag { color: var(--warn-amber); }
+.metric-route.fine { border-color: #f0dcb8; background: #fffbf3; }
+
+/* 图表卡 */
+.chart-card, .insurance-card, .detail-card {
+    background: #fff;
+    border: 1px solid var(--gov-border);
+    border-radius: 10px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 3px rgba(15,33,56,.05);
+    overflow: hidden;
+}
+.chart-card h3, .insurance-card h3, .detail-card h3 {
+    font-size: 13px; font-weight: 650; color: var(--gov-navy);
+    margin: 0; padding: 13px 16px 0;
+}
+.chart-head {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 8px; padding-right: 16px;
+}
+.chart-legend { display: flex; gap: 12px; font-size: 10.5px; color: var(--gov-muted); padding-top: 13px; }
+.chart-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.chart-legend i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+.lg-statutory { background: var(--cat-statutory); }
+.lg-evidence  { background: var(--cat-evidence); }
+.lg-elastic   { background: var(--cat-elastic); }
+
+.chart-body { padding: 10px 14px 16px; height: 300px; position: relative; }
+
+/* 交强险卡 */
+.insurance-card { padding-bottom: 4px; }
+#insurance-body { padding: 10px 16px 14px; font-size: 12.5px; }
+
+.ins-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 5px 0; border-bottom: 1px dotted #e9eef5;
+}
+.ins-row:last-child { border-bottom: 0; }
+.ins-row .k { color: var(--gov-muted); }
+.ins-row .v { font-weight: 650; color: #2c4258; font-variant-numeric: tabular-nums; }
+.ins-row.highlight { background: #f2f8ff; margin: 6px -16px 0; padding: 10px 16px; border-bottom: 0; }
+.ins-row.highlight .k { color: var(--gov-blue); font-weight: 600; }
+.ins-row.highlight .v { color: var(--gov-blue); font-size: 17px; font-weight: 750; }
+.ins-note { font-size: 11px; color: var(--gov-muted); margin: 8px 0 0; line-height: 1.6; }
+
+/* 明细表 */
+.table-scroll { overflow-x: auto; padding: 8px 6px 12px; }
+.detail-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 11.8px; min-width: 720px; }
+.detail-table th {
+    background: #f4f8fc;
+    color: #3c5068;
+    font-weight: 650;
+    font-size: 11px;
+    text-align: left;
+    padding: 8px 9px;
+    border-bottom: 2px solid #e0e9f3;
+    white-space: nowrap;
+    position: sticky; top: 0; z-index: 1;
+}
+.detail-table td {
+    padding: 8px 9px;
+    border-bottom: 1px solid #f0f4f9;
+    color: #3d5269;
+    vertical-align: top;
+}
+.detail-table tbody tr:hover td { background: #fafcfe; }
+.detail-table td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.detail-table td.basis { font-size: 11px; color: #5d7189; line-height: 1.65; min-width: 220px; }
+.detail-table tr.zero-row td { opacity: .58; }
+
+.cat-pill {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 650;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+.cat-pill.statutory { background: #e6f0fa; color: var(--cat-statutory); }
+.cat-pill.evidence  { background: #fdf2e3; color: var(--cat-evidence); }
+.cat-pill.elastic   { background: #f2ecfd; color: var(--cat-elastic); }
+
+.rate-cell { font-weight: 650; }
+.rate-high { color: var(--ok-green); }
+.rate-mid  { color: #b8791a; }
+.rate-low  { color: #c0392b; }
+
+.range-hint { display: block; font-size: 10px; color: #8fa3b8; font-weight: 400; margin-top: 1px; }
+
+.metrics-note {
+    font-size: 10.5px;
+    color: #94a8bc;
+    text-align: center;
+    padding: 6px 10px 0;
+    line-height: 1.6;
+}
+
+/* 加载 */
+.loading-overlay {
+    position: absolute; inset: 0;
+    background: rgba(255,255,255,.82);
+    backdrop-filter: blur(2px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 14px; border-radius: 12px; z-index: 20;
+}
+.loading-overlay p { font-size: 13px; color: var(--gov-blue); font-weight: 600; margin: 0; }
+
+.spinner-gov {
+    width: 38px; height: 38px;
+    border: 3px solid #d8e6f5;
+    border-top-color: var(--gov-accent);
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* 模态框 */
+.modal-gov { border: 0; border-radius: 12px; overflow: hidden; }
+.modal-gov .modal-header {
+    background: linear-gradient(120deg, var(--gov-navy), var(--gov-blue));
+    color: #fff; border: 0; padding: 15px 20px;
+}
+.modal-gov .modal-title { font-size: 14.5px; font-weight: 650; }
+.modal-gov .btn-close { filter: invert(1) grayscale(1) brightness(2); opacity: .8; }
+.modal-gov .modal-body { padding: 20px; }
+.modal-gov .modal-footer { border-top: 1px solid var(--gov-border); padding: 12px 20px; background: #f8fafd; }
+.modal-gov .modal-footer .btn-gov-ghost { background: #fff; border: 1px solid var(--gov-border); color: #5d7189; }
+.modal-gov .modal-footer .btn-gov-primary { background: var(--gov-blue); border-color: var(--gov-blue); }
+.modal-note { font-size: 12px; color: var(--gov-muted); margin-bottom: 16px; line-height: 1.65; }
+
+/* 页脚 */
+.gov-footer {
+    max-width: 1680px; margin: 0 auto; padding: 18px 28px 28px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    font-size: 11.5px; color: #8fa3b8;
+}
+
+/* Toast */
+.gov-toast {
+    position: fixed; top: 84px; right: 28px; z-index: 3000;
+    background: #fff; border-left: 4px solid var(--gov-accent);
+    border-radius: 8px; padding: 12px 18px; font-size: 13px; color: #33475e;
+    box-shadow: 0 8px 28px rgba(15,33,56,.18);
+    animation: slideIn .28s ease;
+    max-width: 340px;
+}
+.gov-toast.error { border-left-color: #c0392b; }
+@keyframes slideIn { from { transform: translateX(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* 响应式 */
+@media (max-width: 1200px) {
+    .dashboard-sticky { position: static; }
+}
+@media (max-width: 768px) {
+    .gov-nav-inner { flex-direction: column; align-items: flex-start; padding: 12px 16px; }
+    .gov-actions { width: 100%; }
+    .gov-title { font-size: 14px; }
+    .page-wrap { padding: 16px 14px 30px; }
+    .metric-grid { grid-template-columns: 1fr; }
+    .dependents-row { flex-wrap: wrap; }
+}
