@@ -257,3 +257,16 @@ python -m unittest discover -s tests -t .
 作者：顾礼源（Liyuan Gu），首都经济贸易大学。
 
 引用方式见 [`CITATION.cff`](CITATION.cff)。若用于研究或教学，请引用配套论文；论文尚未发表时，可先引用本仓库。
+
+**仓库地址**：<https://github.com/liyuan112531/traffic-compensation-predictor>
+
+```bibtex
+@software{gu2026trafficcompensation,
+  title  = {Traffic Accident Compensation Predictor: A Hybrid Statutory-Rule and
+            ResAtt-MLP Expert System},
+  author = {Gu, Liyuan},
+  year   = {2026},
+  url    = {https://github.com/liyuan112531/traffic-compensation-predictor},
+  note   = {Capital University of Economics and Business}
+}
+```

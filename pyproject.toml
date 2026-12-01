@@ -48,8 +48,10 @@ dependencies = [
 dev = ["pytest>=7.0"]
 
 [project.urls]
-# 仓库地址、文档站点与 issue 跟踪地址在仓库创建后补入。
-# 参见 CHANGELOG.md 的 Open items 一节。
+Homepage = "https://github.com/liyuan112531/traffic-compensation-predictor"
+Repository = "https://github.com/liyuan112531/traffic-compensation-predictor"
+Issues = "https://github.com/liyuan112531/traffic-compensation-predictor/issues"
+Changelog = "https://github.com/liyuan112531/traffic-compensation-predictor/blob/main/CHANGELOG.md"
 
 [tool.setuptools]
 packages = ["chat1", "inference", "smartestworld"]

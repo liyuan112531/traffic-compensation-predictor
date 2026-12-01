@@ -32,7 +32,7 @@
 
 以下事项不随版本号变化，属于仓库上线前需由作者补齐的内容：
 
-- **仓库地址**：`pyproject.toml` 的 `[project.urls]` 与 README 的引用段落需在仓库创建后填入真实 URL。
+- **仓库地址**：已填入 `https://github.com/liyuan112531/traffic-compensation-predictor`，同步更新于 `pyproject.toml` 的 `[project.urls]` 与 README 的引用段落。
 - **ORCID**：`CITATION.cff` 已填写作者姓名与单位，ORCID 尚未提供，故留空，未虚构标识符。
 - **CI 工作流**：本版本未附带持续集成配置。如需启用，应依据实际的 Python 与依赖版本单独设计并实跑验证，不要假设它已经跑通过。
 

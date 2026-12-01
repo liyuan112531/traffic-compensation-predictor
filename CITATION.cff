@@ -15,6 +15,8 @@ authors:
 license: MIT
 version: "1.0.0"
 date-released: "2026-12-01"
+repository-code: "https://github.com/liyuan112531/traffic-compensation-predictor"
+url: "https://github.com/liyuan112531/traffic-compensation-predictor"
 keywords:
   - legal informatics
   - traffic accident compensation
